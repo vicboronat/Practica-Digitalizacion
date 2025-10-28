@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Windsurf • Página básica</title>
+
+    <!-- Descripción y metadatos básicos -->
+    <meta name="description" content="Plantilla básica y responsiva para una página de windsurf." />
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Fuente opcional (sistema primero para rendimiento) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!--
+      Cabecera semántica con logo y navegación.
+      Incluye botón de menú hamburguesa para dispositivos móviles.
+    -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#" aria-label="Inicio">
+          <!-- Puedes reemplazar por una imagen de logo real -->
+          <img src="https://imgs.search.brave.com/KI3iioidZAWhTp7wx9MdB9iMzegYZRfUQKIti-bLRwU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC9qMEh5Ylk0/LmpwZw" alt="Logo Windsurf" />
+        </a>
+
+        <!-- Botón hamburguesa (solo visible en móvil) -->
+        <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+
+        <!-- Navegación principal -->
+        <nav id="primary-nav" class="nav" aria-label="Navegación principal">
+          <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#spots">Spots</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!--
+        Sección hero con imagen de fondo, título y subtítulo.
+        Usa imagen de Unsplash de ejemplo (puedes cambiarla en CSS).
+      -->
+      <section id="hero" class="hero" aria-label="Portada">
+        <div class="container hero-content">
+          <h1>Gaspar te queremos.</h1>
+          <p>Gaspar es un proyecto para ayudarte a aprender a windsurf.</p>
+          <a class="btn" href="#spots">Explorar spots</a>
+        </div>
+      </section>
+
+      <!-- Sección Sobre con HTML semántico -->
+      <section id="sobre" class="sobre section" aria-labelledby="sobre-title">
+        <div class="container">
+          <h2 id="sobre-title">Sobre este proyecto</h2>
+          <p>
+            Victor y yo hemos realizado esta pagina web, nos hemos ayudado de windsurf para aprender a hacerlo.
+          </p>
+        </div>
+      </section>
+
+      <!-- Galería de 3 tarjetas (spots) -->
+      <section id="spots" class="spots section" aria-labelledby="spots-title">
+        <div class="container">
+          <h2 id="spots-title">Spots destacados</h2>
+          <div class="cards">
+            <article class="card">
+              <img src="https://imgs.search.brave.com/KI3iioidZAWhTp7wx9MdB9iMzegYZRfUQKIti-bLRwU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC9qMEh5Ylk0/LmpwZw" alt="Spot de windsurf con olas" loading="lazy" />
+              <div class="card-body">
+                <h3>El Médano</h3>
+                <p>Tenerife, Canarias. Viento constante y ambiente internacional.</p>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1200&auto=format&fit=crop" alt="Tabla de windsurf sobre el agua" loading="lazy" />
+              <div class="card-body">
+                <h3>Tarifa</h3>
+                <p>Cádiz, España. Capital del viento con múltiples spots.</p>
+              </div>
+            </article>
+            <article class="card">
+              <img src="https://images.unsplash.com/photo-1535664679371-2c4f7b2d8e8a?q=80&w=1200&auto=format&fit=crop" alt="Veleros y viento fuerte" loading="lazy" />
+              <div class="card-body">
+                <h3>Pozo Izquierdo</h3>
+                <p>Gran Canaria. Famoso por sus condiciones exigentes y olas.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario de contacto simple con validación JS (campos requeridos) -->
+      <section id="contacto" class="contacto section" aria-labelledby="contacto-title">
+        <div class="container">
+          <h2 id="contacto-title">Contacto</h2>
+          <form id="contact-form" novalidate>
+            <!-- Campo nombre -->
+            <div class="form-field">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" />
+              <p class="field-error" id="error-nombre" role="alert" aria-live="polite"></p>
+            </div>
+
+            <!-- Campo email -->
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="tu@correo.com" />
+              <p class="field-error" id="error-email" role="alert" aria-live="polite"></p>
+            </div>
+
+            <!-- Campo mensaje -->
+            <div class="form-field">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos en qué podemos ayudarte" rows="4"></textarea>
+              <p class="field-error" id="error-mensaje" role="alert" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn">Enviar</button>
+            <p class="form-success" id="form-success" role="status" aria-live="polite" hidden>
+              ¡Gracias! Hemos recibido tu mensaje.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página semántico -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> Windsurf. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Script propio: menú y validación -->
+    <script src="script.js"></script>
+  </body>
+</html>
